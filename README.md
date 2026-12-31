@@ -2,8 +2,9 @@
 
 A personal portfolio website that shows who I am, what I have built, and what I am learning.
 
-🌐 **Live site:** https://mahaswi-portfolio-2026.netlify.app
-📄 **Resume:** https://mahaswi-portfolio-2026.netlify.app/resume.pdf
+🌐 **Live site (Netlify):** https://mahaswi-portfolio-2026.netlify.app
+🌐 **Live site (GitHub Pages):** https://mahaswi09.github.io/My-Portfolio/
+📄 **Resume:** https://mahaswi09.github.io/My-Portfolio/resume.pdf
 
 ---
 
@@ -20,12 +21,24 @@ The portfolio is a single page with five sections you can jump to from the menu:
 | Section | What you will find |
 |---|---|
 | **About** | A short introduction and my education |
-| **Projects** | Project cards. Click one to see full details, workflow and links. |
+| **Projects** | Project cards. Click one to open a window with full details and links. |
 | **Skills** | Languages, tools and technologies I use |
 | **Education** | My degree and expected graduation year |
 | **Achievements** | Competitions, activities and certificates, with PDF links |
 
-There is also a **Contact** section with email, LinkedIn, GitHub and Codeforces links, and a **Motion** switch in the top bar that turns the page animations on or off.
+There is also a **Contact** section with email, LinkedIn, GitHub and Codeforces links.
+
+## Visual effects
+
+| Effect | How it works |
+|---|---|
+| **3D crystal in the top section** | Drawn with Three.js (WebGL). A scene with lights, a camera and 3D shapes is redrawn many times a second. |
+| **Floating light-purple dots in the background** | Small dots drawn on a canvas, moving slowly and reacting to the mouse |
+| **Glow that follows the mouse on cards** | JavaScript reads the mouse position over a card and passes it to CSS, which draws a soft radial gradient at that spot |
+| **Gentle 3D tilt on cards** | The card is rotated by a few degrees depending on where the mouse is, using CSS transforms |
+| **Items fading in as you scroll** | An `IntersectionObserver` notices when a section enters the screen and reveals it |
+| **Project pop-up** | Clicking a card copies its details into a pop-up window. Press Escape or click outside to close it. |
+| **Motion switch** | The **Motion** button in the top bar turns animations on or off. The site also respects the device's "reduce motion" setting, and shows a still image if WebGL is not available. |
 
 ## Projects shown on the site
 
@@ -40,11 +53,23 @@ There is also a **Contact** section with email, LinkedIn, GitHub and Codeforces 
 ## Built with
 
 - **HTML** for the structure of the page
-- **CSS** for the layout, colours and animations
-- **JavaScript** for the interactive parts, such as the project cards and the motion switch
-- **Netlify** for hosting
+- **CSS** for the layout, colours, glow and animations
+- **JavaScript** for the interactive parts: the project pop-up, motion switch, card glow and tilt, and scroll effects
+- **[Three.js](https://threejs.org/)** (loaded from a CDN) for the 3D crystal
+- **Google Fonts** for the text styles
+- **Netlify** and **GitHub Pages** for hosting
 
 It is a **static front-end site**. It has no server or database, so there is no backend to set up.
+
+## Project files
+
+| File | What it does |
+|---|---|
+| `index.html` | The page content and structure |
+| `style.css` | All the styling, colours, effects and animations |
+| `script.js` | The behaviour: menu, motion switch, glow, tilt, scroll effects, project pop-up, 3D scene and background dots |
+| `resume.pdf` | My resume |
+| `certificates/` | PDF certificates linked from the Achievements section |
 
 ## Run it on your own computer
 
@@ -61,15 +86,20 @@ It is a **static front-end site**. It has no server or database, so there is no 
    ```
    Then visit http://localhost:8000
 
+An internet connection is needed for Three.js and the fonts, because they load from the web.
+
 ## Put it online
 
-The site is hosted on Netlify. To publish a new version, open the site on Netlify, go to **Deploys**, and drag the project folder into the upload box. The address stays the same.
+The site is published in two places:
+
+- **GitHub Pages:** the files in this repository are published at https://mahaswi09.github.io/My-Portfolio/. After you push a change to `main`, the site updates in a minute or two.
+- **Netlify:** open the site on Netlify, go to **Deploys**, and drag the project folder into the upload box. The address stays the same.
 
 ## Updating the content
 
-- **Resume:** replace `resume.pdf` and deploy again.
-- **Certificates:** put the PDF in the `certificates` folder and add a link in the Achievements section.
-- **New project:** copy an existing project card in the HTML and change the title, description, tags and links.
+- **Resume:** replace `resume.pdf` and publish again.
+- **Certificates:** put the PDF in the `certificates` folder and link it in the Achievements section.
+- **New project:** copy an existing project card in `index.html` and change the title, description, tags and links.
 
 ## Contact
 
