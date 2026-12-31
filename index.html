@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahaswi Kuttuboyina — Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Mahaswi Kuttuboyina, Computer Science and Engineering (Artificial Intelligence and Machine Learning) student at Newton School of Technology, Bengaluru."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI & Headings) + JetBrains Mono (Code & Terminals) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll-linked Lilac Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Live Lilac Particle Canvas + Ambient Plum Glows -->
+  <canvas id="bg-lilac-canvas" class="bg-lilac-canvas" aria-hidden="true"></canvas>
+  <div class="plum-ambient" aria-hidden="true">
+    <div class="plum-glow plum-glow--top"></div>
+    <div class="plum-glow plum-glow--mid"></div>
+    <div class="plum-glow plum-glow--low"></div>
+  </div>
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR
+       Update section links or brand text here.
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#top" class="brand-name">Mahaswi Kuttuboyina</a>
+
+      <div class="nav-controls">
+        <button
+          type="button"
+          class="motion-toggle mono"
+          id="motion-toggle"
+          aria-pressed="false"
+          title="Toggle reduced motion and static fallback"
+        >
+          Motion: On
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav-links"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO SECTION
+         Update name, subtitle, location, or contact/profile URLs here.
+         =================================================================== -->
+    <section class="hero-section" aria-labelledby="hero-name">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-location-pill">
+            <span class="location-dot" aria-hidden="true"></span>
+            <span>Bengaluru, India</span>
+          </div>
+
+          <h1 id="hero-name" class="hero-title">
+            <span class="lilac-accent-text">Mahaswi Kuttuboyina</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Computer Science and Engineering &middot; Artificial Intelligence and Machine Learning
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              Explore projects
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact me</a>
+            <a href="resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              View resume <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Contact and profile links">
+            <a
+              href="mailto:mahaswi09@gmail.com"
+              class="social-chip"
+              aria-label="Email mahaswi09@gmail.com"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span>mahaswi09@gmail.com</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/mahaswi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 11v5M8 8v.01M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://github.com/Mahaswi09"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 5v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://codeforces.com/profile/mahaswi09"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 18V9h4v9H4Zm6 0V5h4v13h-4Zm6 0v-6h4v6h-4Z" />
+              </svg>
+              <span>Codeforces</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle 3D Lilac Glass Hero Visual + Automatic Static Fallback -->
+        <div class="hero-visual">
+          <div class="hero-stage plum-card" id="hero-3d-wrapper">
+            <canvas
+              id="hero-3d-canvas"
+              aria-label="Softly glowing 3D lilac abstract glass forms"
+              role="img"
+            ></canvas>
+
+            <!-- Static Fallback (Shown when WebGL is unavailable or Reduced Motion is enabled) -->
+            <div class="hero-static-fallback" id="hero-static-fallback" aria-hidden="true">
+              <div class="static-halo"></div>
+              <svg class="static-prism" viewBox="0 0 220 220" fill="none">
+                <defs>
+                  <linearGradient id="lilacGlassGrad" x1="25" y1="20" x2="195" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.68" />
+                    <stop offset="50%" stop-color="#C084FC" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#F3D5E8" stop-opacity="0.45" />
+                  </linearGradient>
+                </defs>
+                <polygon
+                  points="110,18 192,66 192,154 110,202 28,154 28,66"
+                  fill="url(#lilacGlassGrad)"
+                  stroke="#E9D5FF"
+                  stroke-opacity="0.5"
+                  stroke-width="1.5"
+                />
+                <polygon
+                  points="110,44 166,78 166,142 110,176 54,142 54,78"
+                  fill="rgba(216, 180, 254, 0.14)"
+                  stroke="#D8B4FE"
+                  stroke-opacity="0.65"
+                  stroke-width="1.2"
+                />
+                <line x1="110" y1="18" x2="110" y2="202" stroke="#E9D5FF" stroke-opacity="0.28" />
+                <line x1="28" y1="66" x2="192" y2="154" stroke="#E9D5FF" stroke-opacity="0.24" />
+                <line x1="192" y1="66" x2="28" y2="154" stroke="#E9D5FF" stroke-opacity="0.24" />
+                <circle cx="110" cy="18" r="3.5" fill="#F7F3FA" />
+                <circle cx="192" cy="66" r="3" fill="#D8B4FE" />
+                <circle cx="192" cy="154" r="3" fill="#F3D5E8" />
+                <circle cx="110" cy="202" r="3.5" fill="#D8B4FE" />
+                <circle cx="28" cy="154" r="3" fill="#E9D5FF" />
+                <circle cx="28" cy="66" r="3" fill="#F3D5E8" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT & EDUCATION
+         Update bio paragraphs, origin note, or graduation year here.
+         =================================================================== -->
+    <section id="about" class="section scroll-section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">01 // Background</span>
+          <h2 id="about-heading" class="section-title">About &amp; Education</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="plum-card about-card">
+            <div class="about-header-row">
+              <h3 class="card-heading">About Me</h3>
+              <span class="origin-note mono">From Hyderabad &middot; Based in Bengaluru</span>
+            </div>
+            <div class="about-copy">
+              <p>
+                I’m a Computer Science and Engineering student at Newton School of Technology,
+                specializing in Artificial Intelligence and Machine Learning. I’m building practical
+                skills through hands-on projects in web development, command-line and systems
+                workflows, multimedia processing, databases, and Python.
+              </p>
+              <p>
+                I enjoy breaking technical problems into smaller steps, experimenting with ideas,
+                and learning by building. I’m currently learning Python, command-line workflows,
+                HTML, and CSS while strengthening my problem-solving and logic-building skills.
+              </p>
+              <p>
+                I’m interested in opportunities where I can continue developing as a software
+                engineer, contribute to practical projects, and grow my experience with software
+                development and AI/ML.
+              </p>
+            </div>
+          </article>
+
+          <aside id="education" class="plum-card education-card" aria-labelledby="education-heading">
+            <span class="card-badge mono">Education</span>
+            <h3 id="education-heading" class="education-school">Newton School of Technology</h3>
+            <p class="education-location">Bengaluru</p>
+            <div class="card-divider" aria-hidden="true"></div>
+            <p class="education-degree">
+              B.Tech in Computer Science and Engineering (Artificial Intelligence and Machine Learning)
+            </p>
+            <p class="education-grad">
+              Expected graduation: <strong class="lilac-highlight">2030</strong>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROJECTS SECTION (All 5 Projects, LLM First)
+         Clicking or tapping any card opens its detailed project modal.
+         To update a project, edit both its card summary and its
+         <template class="project-detail-template"> inside the same card.
+         =================================================================== -->
+    <section id="projects" class="section scroll-section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">02 // Projects</span>
+          <h2 id="projects-heading" class="section-title">Projects</h2>
+          <p class="section-lead">
+            Click or tap any project card to view full technical details, workflows, and links.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1: LLM Playground & Prompt Analysis Workbench -->
+          <article
+            class="plum-card project-card project-card--featured tilt-card"
+            tabindex="0"
+            role="button"
+            aria-label="Open details for LLM Playground & Prompt Analysis Workbench"
+          >
+            <!-- Project Visual: Streaming Data / SSE -->
+            <div class="project-visual visual-stream" aria-hidden="true">
+              <div class="visual-bar">
+                <span class="mono visual-label">SSE STREAM // GROQ REST API</span>
+                <span class="stream-badge mono">
+                  <span class="stream-pulse"></span>
+                  LIVE STREAM
+                </span>
+              </div>
+              <div class="stream-body mono">
+                <div class="stream-line">
+                  <span class="stream-tag">event: delta</span>
+                  <span class="stream-text">Streaming multi-model responses &amp; analyzing prompt structure...</span>
+                </div>
+                <div class="stream-chips">
+                  <span>few-shot</span>
+                  <span>chain-of-thought</span>
+                  <span>role prompt</span>
+                  <span>format constraints</span>
+                </div>
+                <div class="stream-telemetry">
+                  <span>TTFT telemetry</span>
+                  <span class="telemetry-bars">
+                    <i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                  <span>token budget</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="card-badge mono">Featured</span>
+              </div>
+              <h3 class="project-title">LLM Playground &amp; Prompt Analysis Workbench</h3>
+              <p class="project-overview">
+                A zero-backend browser workbench for experimenting with language models and
+                examining prompt structure.
+              </p>
+
+              <ul class="stack-list" aria-label="Technologies">
+                <li class="stack-tag mono">JavaScript</li>
+                <li class="stack-tag mono">Groq REST API</li>
+                <li class="stack-tag mono">Server-Sent Events (SSE)</li>
+                <li class="stack-tag mono">Prompt Engineering</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="project-links">
+                  <a
+                    href="https://mahaswi09.github.io/LLM-groq-playground/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link project-link--primary"
+                  >
+                    Live demo <span aria-hidden="true">&nearr;</span>
+                  </a>
+                  <a
+                    href="https://github.com/Mahaswi09/LLM-groq-playground"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    GitHub <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+                <span class="open-detail-cue mono">View details &rarr;</span>
+              </div>
+            </div>
+
+            <template class="project-detail-template">
+              <div class="modal-visual-wrap">
+                <div class="project-visual visual-stream" aria-hidden="true">
+                  <div class="visual-bar">
+                    <span class="mono visual-label">SSE STREAM // GROQ REST API</span>
+                    <span class="stream-badge mono"><span class="stream-pulse"></span> LIVE STREAM</span>
+                  </div>
+                  <div class="stream-body mono">
+                    <div class="stream-line">
+                      <span class="stream-tag">event: delta</span>
+                      <span class="stream-text">Zero-backend browser streaming via Groq REST API</span>
+                    </div>
+                    <div class="stream-chips">
+                      <span>few-shot</span>
+                      <span>chain-of-thought</span>
+                      <span>role prompt</span>
+                      <span>format constraints</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="modal-overview">
+                A zero-backend browser workbench for experimenting with language models and
+                examining prompt structure.
+              </p>
+              <div class="modal-section">
+                <h4 class="modal-subheading mono">Work Completed</h4>
+                <p>
+                  I built a browser-based workbench that connects directly to Groq’s REST API and
+                  streams responses from multiple models using SSE. It detects prompt techniques and
+                  constraints, including few-shot examples, chain-of-thought instructions, role
+                  prompts, and format constraints. It also displays Time to First Token (TTFT) and
+                  token-budget telemetry.
+                </p>
+              </div>
+              <div class="modal-section">
+                <h4 class="modal-subheading mono">Highlights</h4>
+                <ul class="modal-list">
+                  <li>Direct browser integration with Groq’s REST API</li>
+                  <li>Live response streaming across multiple models via Server-Sent Events (SSE)</li>
+                  <li>Prompt analysis for few-shot, chain-of-thought, role, and format constraints</li>
+                  <li>Time to First Token (TTFT) and token-budget telemetry display</li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <!-- PROJECT 2: Multimedia Processing & Transcoding Lab (FFmpeg) -->
+          <article
+            class="plum-card project-card tilt-card"
+            tabindex="0"
+            role="button"
+            aria-label="Open details for Multimedia Processing & Transcoding Lab (FFmpeg)"
+          >
+            <!-- Project Visual: Video Frames / Film Strip -->
+            <div class="project-visual visual-filmstrip" aria-hidden="true">
+              <div class="visual-bar">
+                <span class="mono visual-label">VIDEO FRAMES // Nature.mp4 &rarr; GIF &amp; JPEG</span>
+                <span class="mono visual-meta">FFmpeg Lab</span>
+              </div>
+              <div class="filmstrip-sprockets"></div>
+              <div class="filmstrip-frames mono">
+                <div class="film-frame">
+                  <span class="frame-time">00:00:00</span>
+                  <span class="frame-note">10 fps &middot; 480px</span>
+                </div>
+                <div class="film-frame">
+                  <span class="frame-time">00:00:02</span>
+                  <span class="frame-note">4s trim &middot; 12 fps</span>
+                </div>
+                <div class="film-frame">
+                  <span class="frame-time">palettegen</span>
+                  <span class="palette-swatches"><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="film-frame">
+                  <span class="frame-time">00:00:03</span>
+                  <span class="frame-note">JPEG frame</span>
+                </div>
+              </div>
+              <div class="filmstrip-sprockets"></div>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Multimedia Processing &amp; Transcoding Lab (FFmpeg)</h3>
+              <p class="project-overview">
+                A hands-on command-line lab documenting video-to-GIF conversion, clip trimming,
+                palette-based GIF optimization, image scaling, format conversion, and still-frame
+                extraction.
+              </p>
+
+              <ul class="stack-list" aria-label="Technologies">
+                <li class="stack-tag mono">FFmpeg</li>
+                <li class="stack-tag mono">command-line multimedia processing</li>
+                <li class="stack-tag mono">video filters</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="project-links">
+                  <a
+                    href="https://github.com/Mahaswi09/worksheet13a"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    GitHub <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+                <span class="open-detail-cue mono">View details &rarr;</span>
+              </div>
+            </div>
+
+            <template class="project-detail-template">
+              <div class="modal-visual-wrap">
+                <div class="project-visual visual-filmstrip" aria-hidden="true">
+                  <div class="visual-bar">
+                    <span class="mono visual-label">VIDEO FRAMES // Nature.mp4 &rarr; GIF &amp; JPEG</span>
+                    <span class="mono visual-meta">FFmpeg Lab</span>
+                  </div>
+                  <div class="filmstrip-sprockets"></div>
+                  <div class="filmstrip-frames mono">
+                    <div class="film-frame"><span class="frame-time">00:00:00</span><span class="frame-note">10 fps &middot; 480px</span></div>
+                    <div class="film-frame"><span class="frame-time">00:00:02</span><span class="frame-note">4s &middot; 12 fps</span></div>
+                    <div class="film-frame"><span class="frame-time">paletteuse</span><span class="palette-swatches"><i></i><i></i><i></i><i></i></span></div>
+                    <div class="film-frame"><span class="frame-time">00:00:03</span><span class="frame-note">JPEG still</span></div>
+                  </div>
+                  <div class="filmstrip-sprockets"></div>
+                </div>
+              </div>
+              <p class="modal-overview">
+                A hands-on command-line multimedia-processing lab using FFmpeg to document
+                video-to-GIF conversion, clip trimming, palette-based GIF optimization, image
+                scaling, format conversion, and still-frame extraction.
+              </p>
+              <div class="modal-section">
+                <h4 class="modal-subheading mono">Workflows Demonstrated</h4>
+                <ul class="modal-list">
+                  <li>
+                    Converted <code>Nature.mp4</code> to a GIF at 10 fps and 480 px wide,
+                    preserving its aspect ratio with Lanczos scaling.
+                  </li>
+                  <li>
+                    Trimmed a four-second clip starting at <code>00:00:02</code> and encoded it as a
+                    12 fps GIF at 480 px wide.
+                  </li>
+                  <li>
+                    Created a higher-quality GIF using FFmpeg’s <code>palettegen</code> and
+                    <code>paletteuse</code> filtergraph at 15 fps and 500 px wide.
+                  </li>
+                  <li>
+                    Extracted a still frame at <code>00:00:03</code> as a high-quality JPEG.
+                  </li>
+                  <li>
+                    Practiced filters and options including <code>fps</code>, <code>scale</code>,
+                    <code>lanczos</code>, <code>split</code>, <code>palettegen</code>,
+                    <code>paletteuse</code>, <code>-ss</code>, <code>-t</code>,
+                    <code>-frames:v</code>, and <code>-q:v</code>.
+                  </li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <!-- PROJECT 3: The Digital Detective — Systems & CLI Investigation -->
+          <article
+            class="plum-card project-card tilt-card"
+            tabindex="0"
+            role="button"
+            aria-label="Open details for The Digital Detective — Systems & CLI Investigation"
+          >
+            <!-- Project Visual: Terminal Scene -->
+            <div class="project-visual visual-terminal" aria-hidden="true">
+              <div class="visual-bar">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span class="mono visual-label">zsh // digital-detective-8484</span>
+              </div>
+              <pre class="term-code mono"><code><span class="t-prompt">$</span> python3 converter.py 42
+binary: 101010 | hex: 0x2a
+<span class="t-prompt">$</span> ls -l mission_04 &amp;&amp; git log --oneline -2</code></pre>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">The Digital Detective — Systems &amp; CLI Investigation</h3>
+              <p class="project-overview">
+                A nine-mission systems investigation repository combining a Python command-line
+                converter with practical exercises in shell workflows, permissions, networking, and
+                Git.
+              </p>
+
+              <ul class="stack-list" aria-label="Technologies">
+                <li class="stack-tag mono">Python</li>
+                <li class="stack-tag mono">Linux/macOS Shell</li>
+                <li class="stack-tag mono">Git</li>
+                <li class="stack-tag mono">GitHub</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="project-links">
+                  <a
+                    href="https://github.com/Mahaswi09/digital-detective-8484"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    GitHub <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+                <span class="open-detail-cue mono">View details &rarr;</span>
+              </div>
+            </div>
+
+            <template class="project-detail-template">
+              <div class="modal-visual-wrap">
+                <div class="project-visual visual-terminal" aria-hidden="true">
+                  <div class="visual-bar">
+                    <span class="term-dots"><i></i><i></i><i></i></span>
+                    <span class="mono visual-label">zsh // 9-mission investigation</span>
+                  </div>
+                  <pre class="term-code mono"><code><span class="t-prompt">$</span> python3 converter.py 42
+binary: 101010  |  hexadecimal: 0x2a
+<span class="t-prompt">$</span> chmod u+rx mission.sh &amp;&amp; git commit -m "Verify permissions"</code></pre>
+                </div>
+              </div>
+              <p class="modal-overview">
+                A nine-mission systems investigation repository combining a Python command-line
+                converter with practical exercises in shell workflows, permissions, networking, and
+                Git.
+              </p>
+              <div class="modal-section">
+                <h4 class="modal-subheading mono">Work Completed</h4>
+                <p>
+                  I built a Python CLI converter that translates decimal values into binary and
+                  hexadecimal. The repository also covers Unix shell pipelines,
+                  <code>rwx</code> file-permission diagnostics, networking analysis, and multi-commit
+                  Git workflows.
+                </p>
+              </div>
+              <div class="modal-section">
+                <h4 class="modal-subheading mono">Highlights</h4>
+                <ul class="modal-list">
+                  <li>Python fundamentals via a decimal-to-binary and hexadecimal CLI converter</li>
+                  <li>Command-line exploration across Unix shell pipelines, <code>rwx</code> permissions, and networking</li>
+                  <li>Multi-commit Git and GitHub version-control practice</li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <!-- PROJECT 4: Python Log File — Worksheet12a -->
+          <article
+            class="plum-card project-card tilt-card"
+            tabindex="0"
+            role="button"
+            aria-label="Open details for Python Log File — Worksheet12a"
+          >
+            <!-- Project Visual: Terminal Log Routing -->
+            <div class="project-visual visual-terminal" aria-hidden="true">
+              <div class="visual-bar">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span class="mono visual-label">summary.py // line-by-line I/O</span>
+              </div>
+              <pre class="term-code mono"><code><span class="t-prompt">$</span> python3 summary.py
+demo_log.log ─┬─ [ERROR] &rarr; error.log
+              └─ [INFO]  &rarr; info.log</code></pre>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Python Log File — Worksheet12a</h3>
+              <p class="project-overview">
+                A Python file-processing script that reads a mixed application log and separates
+                entries into files by severity.
+              </p>
+
+              <ul class="stack-list" aria-label="Technologies">
+                <li class="stack-tag mono">Python</li>
+                <li class="stack-tag mono">file I/O</li>
+                <li class="stack-tag mono">line-by-line text processing</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="project-links">
+                  <a
+                    href="https://github.com/Mahaswi09/Worksheet12a"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    GitHub <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+                <span class="open-detail-cue mono">View details &rarr;</span>
+              </div>
+            </div>
+
+            <template class="project-detail-template">
+              <div class="modal-visual-wrap">
+                <div class="project-visual visual-terminal" aria-hidden="true">
+                  <div class="visual-bar">
+                    <span class="term-dots"><i></i><i></i><i></i></span>
+                    <span class="mono visual-label">summary.py // with open(...)</span>
+                  </div>
+                  <pre class="term-code mono"><code><span class="t-kw">with</span> open(<span class="t-str">"demo_log.log"</span>) <span class="t-kw">as</span> log:
+    <span class="t-kw">for</span> line <span class="t-kw">in</span> log: <span class="t-cm"># ERROR -&gt; error.log | INFO -&gt; info.log</span></code></pre>
+                </div>
+              </div>
+              <p class="modal-overview">
+                A Python file-processing script that reads a mixed application log and separates
+                entries into files by severity.
+              </p>
+              <div class="modal-section">
+                <h4 class="modal-subheading mono">Work Completed</h4>
+                <p>
+                  The <code>summary.py</code> script reads <code>demo_log.log</code> line by line
+                  using Python file handling and context managers. It appends lines containing
+                  <code>ERROR</code> to <code>error.log</code> and lines containing
+                  <code>INFO</code> to <code>info.log</code>. The repository also includes sample
+                  log data in <code>mylog.txt</code>.
+                </p>
+              </div>
+              <div class="modal-section">
+                <h4 class="modal-subheading mono">Highlights</h4>
+                <ul class="modal-list">
+                  <li>Safe file handling with Python context managers (<code>with open(...)</code>)</li>
+                  <li>Processing entries one line at a time instead of loading the full file into memory</li>
+                  <li>Clear log-triage separation into <code>error.log</code> and <code>info.log</code></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <!-- PROJECT 5: Exercism SQLite Track — Open-Source Contributions (No completion date) -->
+          <article
+            class="plum-card project-card project-card--wide tilt-card"
+            tabindex="0"
+            role="button"
+            aria-label="Open details for Exercism SQLite Track — Open-Source Contributions"
+          >
+            <!-- Project Visual: Database / Schema & Branch Matrix -->
+            <div class="project-visual visual-database" aria-hidden="true">
+              <div class="visual-bar">
+                <span class="mono visual-label">SQLITE // SCHEMA &amp; TEST SUITE</span>
+                <span class="db-badge mono">5 TASKS</span>
+              </div>
+              <div class="db-grid mono">
+                <div class="db-table">
+                  <div class="db-table-head">
+                    <span>feature_branches</span>
+                    <span>constraints</span>
+                  </div>
+                  <div class="db-table-row">
+                    <span>student/S085/F1</span>
+                    <span class="db-tag">SELECT / JOIN</span>
+                  </div>
+                  <div class="db-table-row">
+                    <span>student/S085/F2</span>
+                    <span class="db-tag">SCHEMA CHECK</span>
+                  </div>
+                </div>
+                <div class="db-table">
+                  <div class="db-table-head">
+                    <span>isolated_tracks</span>
+                    <span>validation</span>
+                  </div>
+                  <div class="db-table-row">
+                    <span>student/S085/F3</span>
+                    <span class="db-tag">EDGE CASES</span>
+                  </div>
+                  <div class="db-table-row">
+                    <span>student/S085/F5</span>
+                    <span class="db-tag">TEST SUITE</span>
+                  </div>
+                  <div class="db-table-row">
+                    <span>F4-0101</span>
+                    <span class="db-tag">DOCS CLARITY</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Exercism SQLite Track — Open-Source Contributions</h3>
+              <p class="project-overview">
+                Four SQLite solution tasks plus a fifth documentation clarification, completed through
+                an open-source fork-and-branch workflow.
+              </p>
+
+              <ul class="stack-list" aria-label="Technologies">
+                <li class="stack-tag mono">SQL</li>
+                <li class="stack-tag mono">SQLite</li>
+                <li class="stack-tag mono">automated testing</li>
+                <li class="stack-tag mono">Git</li>
+                <li class="stack-tag mono">GitHub</li>
+              </ul>
+
+              <div class="project-footer">
+                <div class="project-links">
+                  <a
+                    href="https://github.com/Mahaswi09/exercism-sqlite"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link"
+                  >
+                    GitHub <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+                <span class="open-detail-cue mono">View details &rarr;</span>
+              </div>
+            </div>
+
+            <template class="project-detail-template">
+              <div class="modal-visual-wrap">
+                <div class="project-visual visual-database" aria-hidden="true">
+                  <div class="visual-bar">
+                    <span class="mono visual-label">SQLITE // FIVE EXERCISE TASKS</span>
+                    <span class="db-badge mono">5 CONTRIBUTED TASKS</span>
+                  </div>
+                  <div class="db-grid mono">
+                    <div class="db-table">
+                      <div class="db-table-head"><span>branch</span><span>focus</span></div>
+                      <div class="db-table-row"><span>student/S085/F1</span><span class="db-tag">RELATIONAL QUERIES</span></div>
+                      <div class="db-table-row"><span>student/S085/F2</span><span class="db-tag">SCHEMA CONSTRAINTS</span></div>
+                    </div>
+                    <div class="db-table">
+                      <div class="db-table-head"><span>branch</span><span>validation</span></div>
+                      <div class="db-table-row"><span>student/S085/F3</span><span class="db-tag">EDGE CASES</span></div>
+                      <div class="db-table-row"><span>student/S085/F5</span><span class="db-tag">TEST SUITE</span></div>
+                      <div class="db-table-row"><span>F4-0101</span><span class="db-tag">DOCS CLARITY</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="modal-overview">
+                Four SQLite solution tasks plus a fifth documentation clarification, completed
+                through an open-source fork-and-branch workflow.
+              </p>
+              <div class="modal-section">
+                <h4 class="modal-subheading mono">Work Completed</h4>
+                <p>
+                  I implemented and verified SQLite solutions on four feature branches:
+                  <code>student/S085/F1</code>, <code>F2</code>, <code>F3</code>, and <code>F5</code>.
+                  For task <code>F4-0101</code>, I clarified the hyphen rule in the
+                  <code>isbn-verifier</code> instructions after confirming the exercise accepts
+                  hyphens anywhere, and documented the proof in
+                  <code>work/S085/F4-0101.md</code>. The documentation fix addressed
+                  <a href="https://github.com/nst-org/exercism-sqlite/issues/20" target="_blank" rel="noopener noreferrer">issue #20</a>.
+                  My SQL contributions included relational queries, schema constraints, edge-case
+                  handling, and automated test validation.
+                </p>
+              </div>
+            </template>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SKILLS SECTION
+         =================================================================== -->
+    <section id="skills" class="section scroll-section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">03 // Skills</span>
+          <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="plum-card skill-card">
+            <h3 class="skill-heading">Programming and web</h3>
+            <ul class="pill-list">
+              <li class="skill-pill">JavaScript</li>
+              <li class="skill-pill">SQL</li>
+              <li class="skill-pill">HTML</li>
+              <li class="skill-pill">CSS</li>
+              <li class="skill-pill skill-pill--learning">
+                Python <span class="learning-tag">(currently learning)</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="plum-card skill-card">
+            <h3 class="skill-heading">Tools and technologies</h3>
+            <ul class="pill-list">
+              <li class="skill-pill">Git</li>
+              <li class="skill-pill">GitHub</li>
+              <li class="skill-pill">command-line workflows</li>
+              <li class="skill-pill">Linux/macOS shell</li>
+              <li class="skill-pill">SQLite</li>
+              <li class="skill-pill">FFmpeg</li>
+              <li class="skill-pill">Groq REST API</li>
+              <li class="skill-pill">Server-Sent Events</li>
+            </ul>
+          </article>
+
+          <article class="plum-card skill-card">
+            <h3 class="skill-heading">Problem solving</h3>
+            <ul class="pill-list">
+              <li class="skill-pill">Logic building and structured problem solving</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACHIEVEMENTS, ACTIVITIES & CERTIFICATES
+         Only earned certificates (WorldQuant & ICPC 2026) are included.
+         =================================================================== -->
+    <section id="achievements" class="section scroll-section" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">04 // Achievements &amp; Certificates</span>
+          <h2 id="achievements-heading" class="section-title">Achievements, Activities &amp; Certificates</h2>
+        </div>
+
+        <div class="achievements-layout">
+          <article class="plum-card achievements-card">
+            <h3 class="card-heading">Achievements &amp; Activities</h3>
+            <ul class="achievements-list">
+              <li>Achieved Gold level in the WorldQuant competition.</li>
+              <li>Selected for Newton School of Technology’s internal Smart India Hackathon (SIH).</li>
+              <li>Participated in the 2026 ICPC online preliminary round.</li>
+              <li>Won 3rd prize in the running marathon conducted by Newton School of Technology.</li>
+              <li>Currently participating in the AWS Student AI Bootcamp.</li>
+            </ul>
+
+            <div class="languages-block">
+              <h4 class="languages-heading mono">Spoken Languages</h4>
+              <p class="languages-text">Telugu &middot; Hindi &middot; English</p>
+            </div>
+          </article>
+
+          <aside class="certificates-panel" aria-label="Certificates">
+            <h3 class="subsection-heading">Certificates</h3>
+            <div class="certificates-stack">
+              <article class="plum-card cert-card">
+                <span class="card-badge mono">Earned</span>
+                <h4 class="cert-title">WorldQuant Gold-level certificate</h4>
+                <a href="certificates/worldquant-gold.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                  View WorldQuant certificate &nearr;
+                </a>
+              </article>
+
+              <article class="plum-card cert-card">
+                <span class="card-badge mono">Earned</span>
+                <h4 class="cert-title">
+                  ICPC 2026 online preliminary round participation certificate
+                </h4>
+                <a href="certificates/icpc-2026-participation.pdf" target="_blank" rel="noopener noreferrer" class="project-link">
+                  View ICPC participation certificate &nearr;
+                </a>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER & CONTACT
+       ===================================================================== -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="plum-card footer-card">
+        <div class="footer-intro">
+          <span class="section-eyebrow mono">05 // Contact</span>
+          <h2 class="footer-title">Get in Touch</h2>
+          <p class="footer-copy">
+            Feel free to reach out if you’d like to connect about software engineering, AI/ML
+            opportunities, or projects.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer contact links">
+          <a href="mailto:mahaswi09@gmail.com" class="footer-link-pill">
+            <span class="footer-link-label">Email</span>
+            <span class="footer-link-value mono">mahaswi09@gmail.com</span>
+          </a>
+          <a
+            href="https://github.com/Mahaswi09"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link-pill"
+          >
+            <span class="footer-link-label">GitHub</span>
+            <span class="footer-link-value mono">github.com/Mahaswi09</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/mahaswi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link-pill"
+          >
+            <span class="footer-link-label">LinkedIn</span>
+            <span class="footer-link-value mono">linkedin.com/in/mahaswi</span>
+          </a>
+          <a
+            href="https://codeforces.com/profile/mahaswi09"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link-pill"
+          >
+            <span class="footer-link-label">Codeforces</span>
+            <span class="footer-link-value mono">codeforces.com/profile/mahaswi09</span>
+          </a>
+        </nav>
+
+        <div class="footer-bottom">
+          <p>Mahaswi Kuttuboyina &middot; Bengaluru, India</p>
+          <a href="#top" class="back-to-top mono">Back to top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Project Detail Modal -->
+  <div
+    class="modal-backdrop"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog plum-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <button
+          type="button"
+          class="modal-close"
+          id="modal-close"
+          aria-label="Close project details"
+        >
+          &times;
+        </button>
+      </div>
+      <ul class="stack-list modal-stack" id="modal-stack"></ul>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Three.js via CDN for subtle 3D blue hero forms (automatic static fallback if unavailable) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
